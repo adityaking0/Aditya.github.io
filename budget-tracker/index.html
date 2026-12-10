@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger — personal budget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Ledger</h1>
+      <p class="tag">Where the money went this month.</p>
+    </div>
+    <label class="month-pick">
+      <span>Month</span>
+      <input type="month" id="month">
+    </label>
+  </header>
+
+  <main>
+    <section class="totals" aria-label="Summary">
+      <div class="total">
+        <span class="label">In</span>
+        <strong id="sum-in">₹0</strong>
+      </div>
+      <div class="total">
+        <span class="label">Out</span>
+        <strong id="sum-out">₹0</strong>
+      </div>
+      <div class="total left">
+        <span class="label">Left</span>
+        <strong id="sum-left">₹0</strong>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="card">
+        <h2>Add an entry</h2>
+        <form id="entry-form" autocomplete="off">
+          <div class="kind">
+            <label><input type="radio" name="kind" value="expense" checked><span>Expense</span></label>
+            <label><input type="radio" name="kind" value="income"><span>Income</span></label>
+          </div>
+
+          <label class="field">
+            <span>Amount (₹)</span>
+            <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required>
+          </label>
+
+          <label class="field" id="cat-field">
+            <span>Category</span>
+            <select id="category"></select>
+          </label>
+
+          <label class="field">
+            <span>Note</span>
+            <input type="text" id="note" maxlength="60" placeholder="e.g. weekly vegetables">
+          </label>
+
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="date" required>
+          </label>
+
+          <button type="submit" class="primary">Save entry</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>By category</h2>
+          <span class="hint">click a limit to change it</span>
+        </div>
+        <ul id="cat-list" class="cats"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Entries</h2>
+        <div class="actions">
+          <button type="button" id="export" class="ghost">Export CSV</button>
+          <button type="button" id="clear" class="ghost danger">Clear month</button>
+        </div>
+      </div>
+      <ul id="entries" class="entries"></ul>
+      <p id="empty" class="empty" hidden>Nothing logged for this month yet.</p>
+    </section>
+  </main>
+
+  <footer>Saved in your browser only. Nothing leaves this device.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
